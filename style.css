@@ -1,0 +1,200 @@
+/* BYU Rugby page: stylesheet written from scratch */
+:root {
+  --navy: #002e5d;
+  --navy-deep: #001a38;
+  --royal: #0057a8;
+  --royal-light: #0a68c4;
+  --tint: #cfe4fb;
+  --paper: #eef3fa;
+  --ink: #14243b;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+h1, h2, h3, .display {
+  font-family: "Oswald", "Arial Narrow", Impact, sans-serif;
+  color: var(--navy);
+  letter-spacing: .01em;
+  line-height: 1.15;
+}
+h2 { font-size: 2.1rem; margin: 0 0 1rem; }
+h3 { font-size: 1.35rem; margin: 1.5rem 0 .5rem; }
+
+a { color: #0b4f9c; font-weight: 600; text-underline-offset: 3px; }
+a:hover { color: var(--royal); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; }
+
+/* ---------- navigation ---------- */
+.topnav {
+  background-color: var(--navy-deep);
+  border-bottom: 3px solid var(--royal);
+  padding: .8rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topnav a { color: #ffffff; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.topnav a:hover { color: var(--tint); }
+.topnav .spacer { flex: 1; }
+
+/* ---------- hero: a pitch seen from above ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--royal) 0 90px, var(--royal-light) 90px 180px);
+  color: #ffffff;
+  padding: 5rem 1.5rem 4.5rem;
+  border-bottom: 10px solid var(--navy);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 4px;
+  background: rgba(255, 255, 255, .55);
+}
+.hero::before { left: 8%; }
+.hero::after { right: 8%; }
+.hero-inner {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.kicker { font-size: 1.15rem; font-weight: 600; margin: 0 0 .25rem; color: var(--tint); }
+.hero h1 {
+  color: #ffffff;
+  font-size: clamp(3.4rem, 12vw, 7.5rem);
+  margin: 0;
+  font-weight: 700;
+  text-shadow: 0 4px 0 rgba(7, 23, 45, .45);
+}
+.hero .sub { font-size: 1.3rem; max-width: 32rem; margin: .75rem 0 1.5rem; }
+.hero .logo { width: clamp(150px, 24vw, 260px); height: auto; border-radius: 16px; border: 4px solid #ffffff; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); }
+.hero .ball { width: clamp(130px, 22vw, 240px); height: auto; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)); }
+.btn {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--navy-deep);
+  text-decoration: none;
+  font-weight: 700;
+  padding: .75rem 1.5rem;
+  border-radius: 6px;
+}
+.btn:hover { background-color: var(--tint); color: var(--navy-deep); }
+
+.wrapper { max-width: 900px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+/* ---------- scoreboard ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: -2.2rem 0 2.5rem;
+  position: relative;
+  background-color: var(--navy-deep);
+  border: 3px solid var(--royal);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(7, 23, 45, .3);
+}
+.stat { color: #dbe6f5; text-align: center; padding: 1rem .5rem; border-right: 1px solid rgba(255, 255, 255, .15); }
+.stat:last-child { border-right: 0; }
+.stat .big { display: block; font-family: "Oswald", Impact, sans-serif; font-size: 2.8rem; line-height: 1.1; color: #ffffff; }
+
+/* ---------- content cards ---------- */
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 2rem 2.2rem;
+  margin: 2rem 0;
+  box-shadow: 0 2px 4px rgba(11, 37, 69, .08), 0 10px 24px rgba(11, 37, 69, .08);
+  border-top: 6px solid var(--navy);
+}
+.card:nth-of-type(even) { border-top-color: var(--royal); }
+.card h2::after { content: ""; display: block; width: 64px; height: 5px; background: var(--royal); margin-top: .5rem; border-radius: 3px; }
+
+/* nested lists */
+ol { list-style: none; counter-reset: step; padding-left: 0; }
+ol > li { counter-increment: step; position: relative; padding: 0 0 1rem 3.2rem; }
+ol > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  background: var(--navy); color: #ffffff;
+  font-family: "Oswald", sans-serif; font-size: 1.2rem; text-align: center; line-height: 2.3rem;
+}
+ol ul { margin: .35rem 0 0; padding-left: 1.1rem; }
+ol ul li::marker { color: var(--royal); }
+
+/* ---------- images and video ---------- */
+img.team-photo { width: 100%; height: auto; border-radius: 10px; border: 4px solid var(--navy); }
+img.pitch { width: 100%; height: auto; border-radius: 10px; border: 4px solid var(--navy); margin-top: .75rem; }
+.caption { font-size: .9rem; color: #4a5c73; margin-top: .5rem; }
+.video-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000; border: 4px solid var(--navy); }
+.video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- schedule ---------- */
+.fixtures { display: grid; gap: .9rem; margin: 1rem 0; }
+.fixture {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: stretch;
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.fixture .date { background: var(--navy); color: #ffffff; text-align: center; padding: .6rem .3rem; font-family: "Oswald", sans-serif; }
+.fixture .date .month { display: block; color: var(--tint); font-size: 1rem; }
+.fixture .date .day { display: block; font-size: 2.2rem; line-height: 1; }
+.fixture .date .tba { display: block; font-size: 1.4rem; line-height: 1.6; }
+.fixture .info { padding: .7rem 1rem; }
+.fixture .info .team { font-family: "Oswald", sans-serif; font-size: 1.6rem; color: var(--navy); line-height: 1.2; }
+.fixture .info .where { color: #4a5c73; font-size: .95rem; }
+.fixture .tag { align-self: center; margin-right: 1rem; background: var(--royal); color: #ffffff; font-weight: 700; font-size: .85rem; padding: .25rem .7rem; border-radius: 20px; }
+.fixture .tag.away { background: #dbe6f5; color: var(--navy); }
+
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #ffffff; border: 2px solid var(--navy); }
+th { background-color: var(--navy); color: #ffffff; text-align: left; font-family: "Oswald", sans-serif; font-weight: 500; }
+th, td { padding: .65rem 1rem; border-bottom: 1px solid #d3deec; }
+.win { color: var(--royal); font-weight: 700; }
+.loss { color: #5a6e88; font-weight: 700; }
+.social { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.btn-blue { display: inline-block; background: var(--royal); color: #ffffff; text-decoration: none; font-weight: 700; padding: .7rem 1.4rem; border-radius: 6px; }
+.btn-blue:hover { background: var(--navy); color: #ffffff; }
+
+/* ---------- footer ---------- */
+footer { background-color: var(--navy-deep); color: #dbe6f5; text-align: center; padding: 2rem 1rem; border-top: 4px solid var(--royal); }
+footer a { color: var(--tint); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: left; }
+.hero .logo { width: 150px; order: -1; }
+  .stats { grid-template-columns: repeat(2, 1fr); margin-top: -1.5rem; }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, .15); }
+  .card { padding: 1.4rem 1.2rem; }
+  .fixture { grid-template-columns: 76px 1fr; }
+  .fixture .tag { grid-column: 2; justify-self: start; margin: 0 0 .7rem 1rem; }
+}
+
+/* let wide Tableau dashboards scroll instead of being cut off */
+.tableauPlaceholder { overflow-x: auto; }
